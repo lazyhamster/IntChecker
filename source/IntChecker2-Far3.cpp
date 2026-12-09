@@ -520,38 +520,75 @@ static bool RunValidateFiles(const wchar_t* hashListPath, bool silent, bool show
 	return true;
 }
 
+static bool AskForHashAlgorithm(int &selectedAlgoIndex)
+{
+	int algoIndex = selectedAlgoIndex;
+	std::vector<const wchar_t*> algoNames;
+	
+	for (auto cit = SupportedHashes.cbegin(); cit != SupportedHashes.cend(); ++cit)
+	{
+		algoNames.push_back(cit->AlgoName.c_str());
+	}
+	
+	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_PARAMS, L"Choose Algorithm", nullptr, nullptr, nullptr, FDLG_SMALLDIALOG | FDLG_KEEPCONSOLETITLE);
+
+	dlgBuilder.AddListBox(&algoIndex, 16, (int) algoNames.size(), algoNames.data(), algoNames.size(), DIF_DEFAULTBUTTON | DIF_FOCUS | DIF_LISTWRAPMODE | DIF_LISTNOBOX);
+
+	if (dlgBuilder.ShowDialog())
+	{
+		selectedAlgoIndex = algoIndex;
+		return true;
+	}
+
+	return false;
+}
+
 static intptr_t WINAPI HashParamsDlgProc(HANDLE hDlg, intptr_t Msg, intptr_t Param1, void* Param2)
 {
-	const int nTextBoxIndex = 15;
-	const int nUseFilterBoxIndex = 19;
-	const int nFilterButtonIndex = 24;
+	const int nAlgoSelectorIndex = 2;
+	const int nTextBoxIndex = 5;
+	const int nUseFilterBoxIndex = 13;
+	const int nFilterButtonIndex = 18;
 
 	if (Msg == DN_BTNCLICK)
 	{
-		if (optAutoExtension && Param2 && (Param1 >= 2) && (Param1 <= 2 + (int) SupportedHashes.size()))
+		if (Param1 == nAlgoSelectorIndex)
 		{
-			int selectedHashIndex = (int) Param1 - 2;
-			wchar_t wszHashFileName[MAX_PATH];
-
-			FarDialogItemData fdid = {sizeof(FarDialogItemData), 0, wszHashFileName};
-			FarSInfo.SendDlgMessage(hDlg, DM_GETTEXT, nTextBoxIndex, &fdid);
-
-			// We should only replace extensions if it exists and is one of auto-extensions
-			// this way custom names will not be touched when user switch algorithms
-			wchar_t* extPtr = wcsrchr(wszHashFileName, '.');
-			if (extPtr && *extPtr)
+			int *data = (int *) FarSInfo.SendDlgMessage(hDlg, DM_GETDLGDATA, 0, nullptr);
+			int selectedAlgoIndex = *data;
+			if (AskForHashAlgorithm(selectedAlgoIndex))
 			{
-				for (size_t i = 0; i < SupportedHashes.size(); i++)
+				*data = selectedAlgoIndex;
+
+				// Show algorithm name on selection button
+				FarSInfo.SendDlgMessage(hDlg, DM_SETTEXTPTR, nAlgoSelectorIndex, (void*) SupportedHashes[selectedAlgoIndex].AlgoName.c_str());
+
+				// Adjust list file extension if enabled
+				if (optAutoExtension)
 				{
-					if ((i != selectedHashIndex) && (SupportedHashes[i].DefaultExt == extPtr))
+					wchar_t wszHashFileName[MAX_PATH];
+
+					FarDialogItemData fdid = { sizeof(FarDialogItemData), 0, wszHashFileName };
+					FarSInfo.SendDlgMessage(hDlg, DM_GETTEXT, nTextBoxIndex, &fdid);
+
+					// We should only replace extensions if it exists and is one of auto-extensions
+					// this way custom names will not be touched when user switch algorithms
+					wchar_t* extPtr = wcsrchr(wszHashFileName, '.');
+					if (extPtr && *extPtr)
 					{
-						wcscpy_s(extPtr, MAX_PATH - (extPtr - wszHashFileName), SupportedHashes[selectedHashIndex].DefaultExt.c_str());
-						FarSInfo.SendDlgMessage(hDlg, DM_SETTEXTPTR, nTextBoxIndex, wszHashFileName);
-						break;
+						for (size_t i = 0; i < SupportedHashes.size(); i++)
+						{
+							if ((i != selectedAlgoIndex) && (SupportedHashes[i].DefaultExt == extPtr))
+							{
+								wcscpy_s(extPtr, MAX_PATH - (extPtr - wszHashFileName), SupportedHashes[selectedAlgoIndex].DefaultExt.c_str());
+								FarSInfo.SendDlgMessage(hDlg, DM_SETTEXTPTR, nTextBoxIndex, wszHashFileName);
+								break;
+							}
+						}
 					}
 				}
 			}
-
+			
 			return TRUE;
 		}
 		else if (Param1 == nUseFilterBoxIndex)
@@ -574,12 +611,11 @@ static intptr_t WINAPI HashParamsDlgProc(HANDLE hDlg, intptr_t Msg, intptr_t Par
 
 static bool AskForHashGenerationParams(HashGenerationParams& genParams)
 {
-	int algoIndex = GetAlgoIndex(genParams.Algorithm);
-	int algoNames[] = {MSG_ALGO_CRC, MSG_ALGO_MD5, MSG_ALGO_SHA1, MSG_ALGO_SHA256, MSG_ALGO_SHA512, MSG_ALGO_SHA3_512, MSG_ALGO_WHIRLPOOL};
 	int targetIndex = 0;
+	int selectedAlgo = GetAlgoIndex(genParams.Algorithm);
 	int doRecurse = genParams.Recursive;
 	int doStoreAbsPath = genParams.StoreAbsPaths;
-	
+
 	int useFilter = 0;
 	HANDLE hFilter = INVALID_HANDLE_VALUE;
 	FarSInfo.FileFilterControl(PANEL_NONE, FFCTL_CREATEFILEFILTER, FFT_CUSTOM, &hFilter);
@@ -596,10 +632,10 @@ static bool AskForHashGenerationParams(HashGenerationParams& genParams)
 			selectedCP = i;
 	}
 		
-	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_PARAMS, MSG_GEN_TITLE, L"GenerateParams", HashParamsDlgProc);
+	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_PARAMS, MSG_GEN_TITLE, L"GenerateParams", HashParamsDlgProc, &selectedAlgo);
 
-	dlgBuilder.AddText(MSG_GEN_ALGO);
-	dlgBuilder.AddRadioButtons(&algoIndex, ARRAY_SIZE(algoNames), algoNames);
+	auto algoLabel = dlgBuilder.AddText(MSG_GEN_ALGO);
+	dlgBuilder.AddButtonAfter(algoLabel, SupportedHashes[selectedAlgo].AlgoName.c_str());
 	dlgBuilder.AddSeparator();
 	dlgBuilder.AddText(MSG_GEN_TARGET);
 	
@@ -607,17 +643,15 @@ static bool AskForHashGenerationParams(HashGenerationParams& genParams)
 	const HashOutputTargets displayTargetValues[] = {OT_SINGLEFILE, OT_SEPARATEFILES, OT_SEPARATEDIRS, OT_DISPLAY};
 	for (int i = 0; i < _countof(displayTargetValues); ++i)
 		if (displayTargetValues[i] == genParams.OutputTarget) targetIndex = i;
+
+	auto editFileName = dlgBuilder.AddEditField(outputFileBuf, MAX_PATH, 30);
+	editFileName->Flags = DIF_EDITEXPAND | DIF_EDITPATH | DIF_FOCUS;
+	editFileName->X1 += 2;
+	editFileName->Y1 += 1;
+	editFileName->Y2 = editFileName->Y1;
 	
 	auto firstRadio = dlgBuilder.AddRadioButtons(&targetIndex, _countof(displayTargetsMsgIds), displayTargetsMsgIds);
-	firstRadio[1].Y1++;
-	firstRadio[2].Y1++;
-	firstRadio[3].Y1++;
-	
-	auto editFileName = dlgBuilder.AddEditField(outputFileBuf, MAX_PATH, 30);
-	editFileName->Flags = DIF_EDITEXPAND|DIF_EDITPATH|DIF_FOCUS;
-	editFileName->X1 += 2;
-	editFileName->Y1 -= 3;
-	editFileName->Y2 = editFileName->Y1;
+	firstRadio->Y1--;
 	
 	dlgBuilder.AddSeparator();
 	dlgBuilder.AddCheckbox(MSG_GEN_RECURSE, &doRecurse, 0, false);
@@ -637,7 +671,7 @@ static bool AskForHashGenerationParams(HashGenerationParams& genParams)
 	{
 		genParams.Recursive = doRecurse != 0;
 		genParams.StoreAbsPaths = doStoreAbsPath != 0;
-		genParams.Algorithm = SupportedHashes[algoIndex].AlgoId;
+		genParams.Algorithm = SupportedHashes[selectedAlgo].AlgoId;
 		genParams.OutputTarget = displayTargetValues[targetIndex];
 		genParams.OutputFileName = outputFileBuf;
 		genParams.OutputFileCodepage = codePageValues[selectedCP];

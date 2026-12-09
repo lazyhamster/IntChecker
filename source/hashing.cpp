@@ -7,13 +7,25 @@
 #include <map>
 
 std::vector<HashAlgoInfo> SupportedHashes = {
-	{ RHASH_CRC32,     L"CRC32",     L".sfv" },
-	{ RHASH_MD5,       L"MD5",       L".md5" },
-	{ RHASH_SHA1,      L"SHA1",      L".sha1" },
-	{ RHASH_SHA256,    L"SHA-256",   L".sha256" },
-	{ RHASH_SHA512,    L"SHA-512",   L".sha512" },
-	{ RHASH_SHA3_512,  L"SHA3-512",  L".sha3" },
-	{ RHASH_WHIRLPOOL, L"Whirlpool", L".wrpl" }
+	{ RHASH_CRC32,      L"CRC32",      L".sfv" },
+	{ RHASH_MD5,        L"MD5",        L".md5" },
+	{ RHASH_SHA1,       L"SHA1",       L".sha1" },
+	{ RHASH_SHA224,     L"SHA-224",    L".sha224" },
+	{ RHASH_SHA256,     L"SHA-256",    L".sha256" },
+	{ RHASH_SHA384,     L"SHA-384",    L".sha384" },
+	{ RHASH_SHA512,     L"SHA-512",    L".sha512" },
+	{ RHASH_SHA3_224,   L"SHA3-224",   L".sha3-224" },
+	{ RHASH_SHA3_256,   L"SHA3-256",   L".sha3-256" },
+	{ RHASH_SHA3_384,   L"SHA3-384",   L".sha3-384" },
+	{ RHASH_SHA3_512,   L"SHA3-512",   L".sha3" },
+	{ RHASH_TIGER,      L"Tiger",      L".tgr" },
+	{ RHASH_WHIRLPOOL,  L"Whirlpool",  L".wrpl" },
+	{ RHASH_RIPEMD160,  L"RIPEMD-160", L".rmd" },
+	{ RHASH_GOST12_256, L"GOST12-256", L".gost-256" },
+	{ RHASH_GOST12_512, L"GOST12-512", L".gost-512" },
+	{ RHASH_BLAKE2S,    L"Blake2s",    L".b2s" },
+	{ RHASH_BLAKE2B,    L"Blake2b",    L".b2b" },
+	{ RHASH_BLAKE3,     L"Blake3",     L".b3" }
 };
 
 static bool IsSfvAlgo(rhash_ids algo)

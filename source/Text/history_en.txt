@@ -1,5 +1,8 @@
 Changes history:
 
+2.9.0
+- More algorithms is available for usage.
+
 2.8.5
 - Fixed crash if benchmark data size is set to 4096 Mb.
 - Fixed working with network paths (regresssion).
