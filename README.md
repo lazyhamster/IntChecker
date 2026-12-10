@@ -2,7 +2,7 @@
 
 Hash sums calculation/verification plugin.
 
-The following hash algorithms are supported: CRC32, MD5, SHA1, SHA-256, SHA-512, SHA3-512, Whirlpool
+The following hash algorithms are supported: CRC32, MD5, SHA-1, SHA-2, SHA-3, Whirlpool, Tiger, RIPEMD-160, GOST 2012, Blake2, Blake3
 
 Based on [RHash](https://github.com/rhash/RHash) utility code.
 

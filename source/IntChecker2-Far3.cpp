@@ -1503,7 +1503,7 @@ intptr_t WINAPI ConfigureW(const ConfigureInfo* Info)
 			selectedAlgo = i;
 	}
 
-	const wchar_t* codePageNames[] = {L"UTF-8", L"ANSI", L"OEM"};
+	const wchar_t* codePageNames[] = {L"UTF-8", AnsiPageName.c_str(), OemPageName.c_str()};
 	const UINT codePageValues[] = {CP_UTF8, CP_ACP, CP_OEMCP};
 	int selectedCP = 0;
 	for (int i = 0; i < _countof(codePageValues); i++)
@@ -1529,7 +1529,7 @@ intptr_t WINAPI ConfigureW(const ConfigureInfo* Info)
 
 	dlgBuilder.AddSeparator();
 	dlgBuilder.AddText(MSG_CONFIG_DEFAULT_OUTPUT);
-	dlgBuilder.AddComboBox(&selectedOutput, NULL, 28, outputTargetNames, ARRAY_SIZE(outputTargetNames), DIF_DROPDOWNLIST);
+	dlgBuilder.AddComboBox(&selectedOutput, NULL, 28, outputTargetNames, _countof(outputTargetNames), DIF_DROPDOWNLIST);
 
 	dlgBuilder.AddSeparator();
 	dlgBuilder.AddCheckbox(MSG_CONFIG_PREFIX, &optUsePrefix);
@@ -1542,7 +1542,7 @@ intptr_t WINAPI ConfigureW(const ConfigureInfo* Info)
 	dlgBuilder.AddCheckbox(MSG_CONFIG_AUTOEXT, &optAutoExtension);
 	dlgBuilder.AddCheckbox(MSG_CONFIG_UPPERCASE, &optHashUppercase);
 	dlgBuilder.AddCheckbox(MSG_CONFIG_PREVENT_SLEEP, &optPreventSleepOnCalc);
-	auto cpBox = dlgBuilder.AddComboBox(&selectedCP, NULL, 8, codePageNames, ARRAY_SIZE(codePageNames), DIF_DROPDOWNLIST);
+	auto cpBox = dlgBuilder.AddComboBox(&selectedCP, NULL, 10, codePageNames, _countof(codePageNames), DIF_DROPDOWNLIST);
 	dlgBuilder.AddTextBefore(cpBox, MSG_CONFIG_DEFAULT_CP);
 
 	dlgBuilder.AddOKCancel(MSG_BTN_OK, MSG_BTN_CANCEL, -1, true);

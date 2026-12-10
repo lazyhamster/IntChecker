@@ -19,7 +19,7 @@ CRC32, MD5, SHA-1, SHA-2, SHA-3, Whirlpool, Tiger, RIPEMD-160, GOST 2012, Blake2
 Wtyczka bazuje na kodzie programu RHash (https://github.com/rhash/RHash).
 
 2. Wymagania.
-Minimalna wersja FAR do pracy z wtyczką to 3.0.5886
+Minimalna wersja FAR do pracy z wtyczką to 3.0.6226
 
 3. Gwarancja.
 Wtyczka jest udostępniana "jak jest" (bez gwarancji). Autor nie odpowiada
