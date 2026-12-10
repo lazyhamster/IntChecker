@@ -14,7 +14,7 @@ sumami kontrolnymi.
 Obsługiwane są nieograniczone poziomy zagnieżdżenia plików w folderach.
 
 Zaimplementowane algorytmy:
-CRC32, MD5, SHA1, SHA-256, SHA-512, SHA3-512, Whirlpool
+CRC32, MD5, SHA-1, SHA-2, SHA-3, Whirlpool, Tiger, RIPEMD-160, GOST 2012, Blake2, Blake3
 
 Wtyczka bazuje na kodzie programu RHash (https://github.com/rhash/RHash).
 
