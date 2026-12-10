@@ -86,6 +86,7 @@
 "*Validate Options"
 "*File signature is valid"
 "*All files signatures are valid"
+"*Select Algorithm"
 
 "Generar"
 "Algoritmo"
@@ -97,11 +98,3 @@
 "&Visualización"
 "*Directory hash files*"
 "Codificación de Archivo"
-
-"&1. CRC32"
-"&2. MD5"
-"&3. SHA1"
-"&4. SHA-256"
-"&5. SHA-512"
-"&6. SHA3-512"
-"&7. Whirlpool"

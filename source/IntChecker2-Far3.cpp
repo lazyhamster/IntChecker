@@ -530,7 +530,7 @@ static bool AskForHashAlgorithm(int &selectedAlgoIndex)
 		algoNames.push_back(cit->AlgoName.c_str());
 	}
 	
-	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_PARAMS, L"Choose Algorithm", nullptr, nullptr, nullptr, FDLG_SMALLDIALOG | FDLG_KEEPCONSOLETITLE);
+	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_SELECT, MSG_DLG_CHOOSE_ALSO, nullptr, nullptr, nullptr, FDLG_SMALLDIALOG | FDLG_KEEPCONSOLETITLE);
 
 	dlgBuilder.AddListBox(&algoIndex, 16, (int) algoNames.size(), algoNames.data(), algoNames.size(), DIF_DEFAULTBUTTON | DIF_FOCUS | DIF_LISTWRAPMODE | DIF_LISTNOBOX);
 
@@ -558,6 +558,7 @@ static intptr_t WINAPI HashParamsDlgProc(HANDLE hDlg, intptr_t Msg, intptr_t Par
 			int selectedAlgoIndex = *data;
 			if (AskForHashAlgorithm(selectedAlgoIndex))
 			{
+				int prevSelectedAlgoIndex = *data;
 				*data = selectedAlgoIndex;
 
 				// Show algorithm name on selection button
@@ -576,14 +577,10 @@ static intptr_t WINAPI HashParamsDlgProc(HANDLE hDlg, intptr_t Msg, intptr_t Par
 					wchar_t* extPtr = wcsrchr(wszHashFileName, '.');
 					if (extPtr && *extPtr)
 					{
-						for (size_t i = 0; i < SupportedHashes.size(); i++)
+						if (SupportedHashes[prevSelectedAlgoIndex].DefaultExt == extPtr)
 						{
-							if ((i != selectedAlgoIndex) && (SupportedHashes[i].DefaultExt == extPtr))
-							{
-								wcscpy_s(extPtr, MAX_PATH - (extPtr - wszHashFileName), SupportedHashes[selectedAlgoIndex].DefaultExt.c_str());
-								FarSInfo.SendDlgMessage(hDlg, DM_SETTEXTPTR, nTextBoxIndex, wszHashFileName);
-								break;
-							}
+							wcscpy_s(extPtr, MAX_PATH - (extPtr - wszHashFileName), SupportedHashes[selectedAlgoIndex].DefaultExt.c_str());
+							FarSInfo.SendDlgMessage(hDlg, DM_SETTEXTPTR, nTextBoxIndex, wszHashFileName);
 						}
 					}
 				}
