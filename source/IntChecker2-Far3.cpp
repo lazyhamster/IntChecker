@@ -532,7 +532,7 @@ static bool AskForHashAlgorithm(int &selectedAlgoIndex)
 	
 	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_SELECT, MSG_DLG_CHOOSE_ALSO, nullptr, nullptr, nullptr, FDLG_SMALLDIALOG | FDLG_KEEPCONSOLETITLE);
 
-	dlgBuilder.AddListBox(&algoIndex, 16, (int) algoNames.size(), algoNames.data(), algoNames.size(), DIF_DEFAULTBUTTON | DIF_FOCUS | DIF_LISTWRAPMODE | DIF_LISTNOBOX);
+	dlgBuilder.AddListBox(&algoIndex, 16, (int) algoNames.size() - 1, algoNames.data(), algoNames.size(), DIF_DEFAULTBUTTON | DIF_FOCUS | DIF_LISTWRAPMODE | DIF_LISTNOBOX);
 
 	if (dlgBuilder.ShowDialog())
 	{
