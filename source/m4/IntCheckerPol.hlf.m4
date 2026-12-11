@@ -1,37 +1,100 @@
-﻿.Language=Polish,Polish (Polski)
-.PluginContents=Integrity Checker - Obliczanie sum kontrolnych
+.Language=Polish,Polish (Polski)
 
-@Contents
-$^.Language=Polish,Polish (Polski)#
+"Integrity Checker - Obliczanie sum kontrolnych"
+"Integrity Checker - Obliczanie sum kontrolnych"
 
-@GenerateParams
-$ #Parametry obliczania sumy kontrolnej#
- Dostępne są następujące opcje do wyboru:
+"&Generuj sumy kontrolne"
+"&Porównaj panele"
+"&Weryfikuj pliki"
+"W&eryfikuj pliki (parametry)"
+"Porównaj ze &schowkiem"
+"Uruchom &benchmark"
+"Weryfikuj podpis &cyfrowy"
+"Pobierz informacje o podpisie cyfrowym"
 
- #Algorytm#
- Możesz wybrać jeden z dostępnych algorytmów obliczania sum.
- Wybór ten wpływa na format pliku wynikowego.
- Algorytmy różnią się rozmiarem i szybkością obliczania.
- 
- #Wyjście#
- Jeden z możliwych wariantów pokazania wyników.
-   
-     #Pojedynczy plik#
-     W katalogu aktywnego panelu zostanie utworzony jeden wspólny plik ze wszystkimi danymi. Poniżej możesz podać nazwę tego pliku. Podczas zmiany wybranego algorytmu odpowiednie rozszerzenie pliku jest automatycznie zmieniane.
-   
-     #Osobne pliki#
-     Dla każdego pliku zostanie utworzony osobny plik z jego sumą kontrolną. Nazwa pliku skrótu jest tworzona automatycznie na podstawie nazwy pliku źródłowego i wybranego algorytmu.
-   
-     #Ekran#
-     Wynik zostanie wyświetlony w oknie dialogowym na ekranie; żadne pliki nie zostaną utworzone na dysku.
- 
- #Przetwarzaj podfoldery#
- [ ] - przetwarzaj tylko foldery wybrane w panelu, podfoldery będą ignorowane
- [X] - przetwarzaj wszystkie podfoldery znajdujące się w zaznaczonych folderach
- 
- #Zapisz pełną ścieżkę#
- [ ] - ścieżki są zapisywane względem położenia pliku wynikowego
- [X] - zachowaj pełną ścieżkę
- 
- #Użyj filtra#
- Przetwarzaj pliki zgodnie z ~filtrami~@:FiltersMenu@.
+"Konfiguracja"
+"Użyj &przedrostka"
+"Domyślny &algorytm"
+"Po&twierdź przerwanie"
+"Wyczyść &zaznaczenie po zakończeniu"
+"Automatyczne &rozszerzenie pliku"
+"Zapisz sumy &WIELKIMI literami"
+"Zapamiętaj &ostatnio używany"
+"Domyślna strona &kodowa"
+"Domyślne wy&jście do"
+"Pojedynczy plik"
+"Osobne pliki kontrolne"
+"Ekran"
+"Folder plików kontrolnych"
+"Zapobiegaj uśpieniu podczas obliczania"
+
+"OK"
+"Anuluj"
+"Uruchom"
+"Zamknij"
+"&Do schowka"
+"Ponów"
+"Pomiń"
+"Pomiń wszystkie"
+"&Filtr"
+"Kontynuuj"
+
+"Błąd"
+"Potwierdź"
+"Plik nie jest poprawną listą sum kontrolnych"
+"Przetwarzanie"
+"Przygotowywanie listy plików"
+"Zastąp plik"
+"Plik %s już istnieje. Zastąpić?"
+"Nie wybrano plików"
+"Brak plików"
+"Brak plików z listy kontrolnej plików"
+"Obliczam sumę (%s)"
+"Przerwać obliczanie?"
+"Sprawdzanie zakończone"
+"Obliczanie zakończone"
+"Pliki niezgodne (%d)"
+"Brakujące pliki (%d)"
+"Porównaj"
+"Nie można obliczyć sumy kontrolnej dla"
+"Do porównywania obsługiwane są tylko panele plików"
+"Brak różnic"
+"plik(ów) zostało ominiętych"
+"Nie można porównać tego samego panelu"
+"Tekst w schowku nie wygląda jak suma kontrolna"
+"Nie można pobrać tekstu ze schowka"
+"Plik ma sumę kontrolną zgodną ze schowkiem"
+"Plik ma inną sumę kontrolną niż schowek"
+"Plik: %d / %d. Postęp: %2d%% / %2d%%"
+"Nie można zapisać sumy kontrolnej do pliku"
+"Użyj filt&ru"
+"Wybierz algorytm"
+"Plików:"
+"Bajtów:"
+"&Ignoruj brakujące pliki"
+"&Zatrzymaj przy pierwszej niezgodności"
+"Wybrano nieprawidłowy parametr"
+"Wybierz parametry"
+"Testuję %s"
+"Czas:"
+"Operacja zakończona"
+"Plik nie jest podpisany lub podpis nie został rozpoznany"
+"Błąd odczytu pliku"
+"Nieprawidłowy typ panelu"
+"Suma kontrolna w schowku:"
+"Suma kontrolna pliku:"
+"Opcje weryfikacji"
+"Podpis pliku jest prawidłowy"
+"Wszysteki podpisy plików są prawidłowe"
+"Wybierz algorytm"
+
+"Generuj"
+"Al&gorytm"
+"Przetwarzaj po&dfoldery"
+"&Zapisz pełną ścieżkę"
+"Wyjście do:"
+"&Pojedynczy plik"
+"&Osobne pliki"
+"&Ekran"
+"Plik jak &nazwa folderu"
+"&Kodowanie pliku"
