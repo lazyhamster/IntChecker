@@ -1,5 +1,8 @@
 Historia zmian:
 
+2.9.0
+- Dodano nowe algorytmy.
+
 2.8.5
 - Naprawiono błąd awarii w przypadku ustawienia danych benchmarku na 4096 MB.
 - Naprawiono obsługę ścieżek sieciowych (regresja)).
@@ -57,7 +60,7 @@ Historia zmian:
 - Naprawiono zepsutą opcję wielkich liter w hash (regresja).
 
 2.6.1
-- Naprawiony błąd podczas obliczania szybkości wyliczania.
+- Naprawiono błąd podczas obliczania szybkości wyliczania.
 
 2.6.0
 - Nowe okno postępu obliczania.
@@ -118,7 +121,7 @@ Historia zmian:
 - Naprawiona awaria przy porównywaniu paneli z SHA-512 i Whirlpool.
 
 2.2.0
-- Naprawiony błąd dla plików ze ścieżką powyżej 256 znaków.
+- Naprawiono błąd dla plików ze ścieżką powyżej 256 znaków.
 - Zwiększona maksymalna wielkość pliku kontrolnego do 10MB.
 - Dodano sprawdzanie rozszerzenia pliku listy skrótów dla skrótów o tej samej długości.
 - Naprawiony zły algorytm wykrywania w niektórych przypadkach.
