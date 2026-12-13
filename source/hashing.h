@@ -19,6 +19,7 @@ struct HashAlgoInfo
 };
 
 extern std::vector<HashAlgoInfo> SupportedHashes;
+extern std::vector<rhash_ids> HashesForCompare;
 
 struct FileHashInfo
 {
@@ -76,9 +77,9 @@ extern size_t FileReadBufferSize;
 GenResult GenerateHash(const std::wstring& filePath, std::vector<rhash_ids> hashAlgos, std::vector<std::string> &results, bool useUppercase, HashingProgressFunc progressFunc, HANDLE progressContext);
 GenResult GenerateHash(const std::wstring& filePath, rhash_ids hashAlgo, std::string& result, bool useUppercase, HashingProgressFunc progressFunc, HANDLE progressContext);
 
-HashAlgoInfo* GetAlgoInfo(rhash_ids algoId);
 int GetAlgoIndex(rhash_ids algoId);
 int GetAlgoIndexByName(const wchar_t* name);
+std::wstring GetAlgoFileExt(rhash_ids algo);
 
 // Returns list of algorithms that have matching hash pattern
 std::vector<int> DetectHashAlgo(const std::string &testStr);

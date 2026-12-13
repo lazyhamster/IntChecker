@@ -98,7 +98,8 @@ struct ProgressContext
 
 	void SetAlgorithm(rhash_ids algo)
 	{
-		HashAlgoName = GetAlgoInfo(algo)->AlgoName;
+		int algoIndex = GetAlgoIndex(algo);
+		HashAlgoName = SupportedHashes[algoIndex].AlgoName;
 	}
 
 	// Returns true if progress dialog needs to be updated

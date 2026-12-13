@@ -28,6 +28,10 @@ std::vector<HashAlgoInfo> SupportedHashes = {
 	{ RHASH_BLAKE3,     L"Blake3",     L".b3" }
 };
 
+std::vector<rhash_ids> HashesForCompare = {
+	RHASH_CRC32, RHASH_SHA1, RHASH_SHA256
+};
+
 static bool IsSfvAlgo(rhash_ids algo)
 {
 	return (algo == RHASH_CRC32) || (algo == RHASH_CRC32C);
@@ -53,16 +57,10 @@ static bool IsComment(char* line)
 	return true;
 }
 
-static std::wstring GetAlgoFileExt(rhash_ids algo)
+std::wstring GetAlgoFileExt(rhash_ids algo)
 {
 	int i = GetAlgoIndex(algo);
 	return i >= 0 ? SupportedHashes[i].DefaultExt : L"";
-}
-
-HashAlgoInfo* GetAlgoInfo(rhash_ids algoId)
-{
-	int i = GetAlgoIndex(algoId);
-	return i >= 0 ? &SupportedHashes[i] : nullptr;
 }
 
 int GetAlgoIndex(rhash_ids algoId)

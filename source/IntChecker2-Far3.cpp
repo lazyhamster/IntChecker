@@ -731,9 +731,6 @@ static void RunGenerateHashes(Far3Panel& panel)
 	std::wstring strOutputFilePath;
 	auto strPanelDir = panel.GetPanelDirectory();
 
-	HashAlgoInfo *selectedHashInfo = GetAlgoInfo(genParams.Algorithm);
-	if (!selectedHashInfo) return;
-
 	// If only one file is selected then offer it's name as base for hash file name
 	if (panel.GetSelectedItemsNumber() == 1)
 	{
@@ -753,7 +750,7 @@ static void RunGenerateHashes(Far3Panel& panel)
 		}
 	}
 
-	if (optAutoExtension) genParams.OutputFileName += selectedHashInfo->DefaultExt;
+	if (optAutoExtension) genParams.OutputFileName += GetAlgoFileExt(genParams.Algorithm);
 
 	while(true)
 	{
@@ -909,14 +906,16 @@ static intptr_t WINAPI CompareParamsDlgProc(HANDLE hDlg, intptr_t Msg, intptr_t 
 static bool AskForCompareParams(rhash_ids &selectedAlgo, bool &recursive, HANDLE &fileFilter)
 {
 	int doRecurse = recursive;
-	rhash_ids algos[] = { RHASH_CRC32, RHASH_SHA1, RHASH_SHA256 };
-	const wchar_t* const algoNames[] = { L"CRC32", L"SHA1", L"SHA-256"};
+	std::vector<const wchar_t*> algoNames;
 
 	int algoIndex = 0;
-	for (size_t i = 0; i < _countof(algos); ++i)
+	for (size_t i = 0; i < HashesForCompare.size(); ++i)
 	{
-		if (algos[i] == selectedAlgo)
+		if (HashesForCompare[i] == selectedAlgo)
 			algoIndex = (int)i;
+
+		int index = GetAlgoIndex(HashesForCompare[i]);
+		algoNames.push_back(SupportedHashes[index].AlgoName.c_str());
 	}
 
 	int useFilter = 0;
@@ -925,7 +924,7 @@ static bool AskForCompareParams(rhash_ids &selectedAlgo, bool &recursive, HANDLE
 	
 	PluginDialogBuilder dlgBuilder(FarSInfo, GUID_PLUGIN_MAIN, GUID_DIALOG_PARAMS, MSG_DLG_COMPARE, nullptr, CompareParamsDlgProc);
 
-	auto box = dlgBuilder.AddComboBox(&algoIndex, NULL, 10, algoNames, _countof(algoNames), DIF_DROPDOWNLIST);
+	auto box = dlgBuilder.AddComboBox(&algoIndex, NULL, 10, algoNames.data(), algoNames.size(), DIF_DROPDOWNLIST);
 	dlgBuilder.AddTextBefore(box, MSG_GEN_ALGO);
 	dlgBuilder.AddSeparator();
 	dlgBuilder.AddCheckbox(MSG_GEN_RECURSE, &doRecurse, 0, false);
@@ -941,7 +940,7 @@ static bool AskForCompareParams(rhash_ids &selectedAlgo, bool &recursive, HANDLE
 	if (dlgBuilder.ShowDialog())
 	{
 		recursive = doRecurse != 0;
-		selectedAlgo = algos[algoIndex];
+		selectedAlgo = HashesForCompare[algoIndex];
 
 		if (useFilter)
 		{
