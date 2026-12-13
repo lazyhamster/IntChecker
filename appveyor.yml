@@ -53,7 +53,7 @@ deploy:
     release: $(PVER)
     description: 'Stable Release'
     auth_token:
-      secure: QsLxICWcJL6fNgor+p2bEGClRi3fJryiRGjMES4sRfcu/EnV5FKgxDBTntkkBL/w
+      secure: 2Bay6Rz150iSi0mm3aU3kSLMWBgz3r+aHV1haIjrfzg/w4QTbN8/z1Br3kJkmUMr
     artifact: distr
     draft: true
     prerelease: false
